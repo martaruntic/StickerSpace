@@ -1,0 +1,116 @@
+    /*
+    ========================================
+        Author:     Dušica Tasić
+        Index:      2023/0429
+        Created:    14.04.2026.
+    ========================================
+    */
+    
+    body {
+        margin: 0;
+        background: #000010;
+        font-family: 'Press Start 2P', cursive;
+        color: lime;
+    }
+
+    .main {
+        width: 50%;
+        margin: 50px auto;
+    }
+
+    hr {
+        display: block;
+        width: 100%;
+        border-color: lime;
+        margin-bottom: 1%;
+    }
+
+    /* form row */
+    .form-row {
+        display: grid;
+        grid-template-columns: 200px 1fr; /* label + input */
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    /* label */
+    label {
+        color: white;
+    }
+
+    /* input and select */
+    input[type="text"],
+    select, #collectionInput {
+        width: 100%;
+        padding: 8px;
+        font-family: 'Press Start 2P', cursive;
+        box-sizing: border-box;
+    }
+
+    /* buttons */
+    button {
+        background: black;
+        color: lime;
+        border: 1px solid lime;
+        padding: 10px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: lime;
+        color: black;
+    }
+
+    /* load section */
+    .form-row.column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #fileInput {
+        display: none;
+    }
+
+    /* preview */
+    .preview {
+        margin-top: 20px;
+        width: 200px;
+        height: 200px;
+        border: 1px solid lime;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .preview img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    /* save button */
+    .save-btn {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    #error {
+        margin-top: 10px;
+        color: red;
+        font-weight: bold;
+        justify-self: center;
+        text-align: center;
+    }
+
+    .common {
+        color: black;
+    }
+
+    .rare {
+        color: royalblue;
+    }
+
+    .epic {
+        color: rebeccapurple;
+    }

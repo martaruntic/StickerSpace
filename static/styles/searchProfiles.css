@@ -1,0 +1,118 @@
+    /*
+    ========================================
+        Author:     Dušica Tasić
+        Index:      2023/0429
+        Created:    14.04.2026.
+    ========================================
+    */
+    
+    .searchPage {
+        text-align: center;
+        color: white;
+    }
+
+    .searchBar {
+        width: 60%;
+        margin: 3% auto 3%;
+    }
+
+    .searchBar input {
+        width: 100%;
+        padding: 10px;
+        background: black;
+        color: white;
+        border: 1px solid lime;
+        font-family: 'Press Start 2P', cursive;
+    }
+
+    .searchBar button {
+        padding: 10px;
+        background: black;
+        color: lime;
+        border: 1px solid lime;
+        cursor: pointer;
+    }
+
+    .searchBar button:hover {
+        background: limegreen;
+        color: black;
+    }
+
+    .results {
+        width: 60%;
+        margin: 0 auto;
+        text-align: left;
+    }
+
+    .userRow {
+        border-bottom: 1px solid lime;
+        padding: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .userRow:hover {
+        background: #222222;
+    }
+
+    .empty {
+        margin-top: 10px;
+        color: rgb(255, 255, 255);
+        font-weight: bold;
+        justify-self: center;
+        display: none;
+    }
+
+    .alert-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .alert {
+        padding: 12px 18px;
+        border-radius: 4px;
+        font-family: "Press Start 2P", sans-serif;
+        font-size: 0.7rem;
+        line-height: 1.4;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        animation: slideIn 0.3s ease-out, fadeOut 0.5s ease-in 3s forwards;
+        max-width: 300px;
+    }
+
+    .alert.success {
+        background-color: #1e4620;
+        color: #a6f2ab;
+        border: 1px solid #2e7d32;
+    }
+
+    .alert.error {
+        background-color: #4a1f1f;
+        color: #f2a6a6;
+        border: 1px solid #c62828;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+            display: none;
+        }
+    }

@@ -1,0 +1,150 @@
+    /*
+    ========================================
+        Author:     Dušica Tasić
+        Index:      2023/0429
+        Created:    14.04.2026.
+    ========================================
+    */
+    
+    .sticker-box {
+        margin-top: 30px;
+        text-align: left;
+        width: 100%;
+    }
+
+    .sticker-container {
+        display: grid;
+        width: 100%;
+        height: auto;
+        margin: 1.2% auto;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5% 2%; 
+    }
+
+    .sticker-cart {
+        /* width: 20%; */
+        border: 1px solid lime;
+        padding: 15px;
+        text-align: center;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sticker-cart form {
+        display: contents;
+    }
+
+    .img-wrapper {
+        width: 120px;
+        height: 120px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .img-wrapper img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        cursor: pointer;
+        transition: transform 0.2s;
+
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .img-wrapper img:hover {
+        transform: scale(1.1);
+    }
+
+    .count {
+        margin: 10px 0;
+        color: white;
+    }
+
+    .info {
+        margin-top: 15px;
+        color: white;
+        font-size: 15px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        margin-bottom: 10px;
+    }
+
+    #image-preview {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0,0,0,0.9);
+        display: none;
+
+        justify-content: center;
+        align-items: center;
+    }
+
+    #image-preview img {
+        max-width: 70%;
+        max-height: 70%;
+
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .missing-sticker {
+        filter: grayscale(100%);
+    }
+
+    .missing-sticker:hover {
+        cursor: auto;
+    }
+
+    .common {
+        border-color: white;
+    }
+
+    .rare {
+        border-color: royalblue;
+    }
+
+    .epic {
+        border-color: rebeccapurple;
+    }
+
+    .gold-shine-wrapper {
+        position: relative;
+        overflow: hidden;
+        border: 3px solid gold;
+        border-radius: 8px;
+    }
+
+    .gold-shine-wrapper::after {
+        content: '';
+        position: absolute;
+        top: 0; left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+            to right,
+            rgba(255, 215, 0, 0) 0%,
+            rgba(255, 215, 0, 0.6) 50%,
+            rgba(255, 215, 0, 0) 100%
+        );
+        transform: skewX(-20deg);
+        animation: goldShine 4s infinite;
+        pointer-events: none;
+    }
+
+    @keyframes goldShine {
+        0%   { left: -75%; } 
+        50%  { left: 125%; } 
+        100% { left: 125%; } 
+    }

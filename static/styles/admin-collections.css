@@ -1,0 +1,95 @@
+    /*
+    ========================================
+        Author:     Dušica Tasić
+        Index:      2023/0429
+        Created:    14.04.2026.
+    ========================================
+    */
+    
+    body {
+        margin: 0;
+        background: #000010;
+        font-family: 'Press Start 2P', cursive;
+        color: white;
+    }
+
+    .main {
+        display: flex;
+        flex-direction: column;
+        width: 60%;
+        margin: 0 auto;
+        align-items: stretch;
+    }
+
+    h2 h3 {
+        display: block;
+        color: lime;
+        width: 100%;
+        margin: 2% auto;
+        text-align: center;
+        font-family: 'Press Start 2P', cursive; 
+    }
+
+    hr {
+        display: block;
+        width: 100%;
+        border-color: lime;
+    }
+
+    .collection-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    /* so the h2 doesn't create spacing */
+    .collection-heading h2 {
+        margin: 0;
+    }
+
+    /* right part */
+    .active-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* remove default margin from p */
+    .active-box p {
+        margin: 0;
+    }
+
+    input[type="checkbox"] {
+        width: 25px;
+        height: 25px;
+        accent-color: lime; 
+        cursor: pointer;
+    }
+
+    button {
+        align-self: flex-start;
+        margin-right: auto;
+        background: black;
+        color: lime;
+        border: 1px solid lime;
+        padding: 8px 12px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: lime;
+        color: black;
+    }
+
+    .collapse {
+        display: none;
+    }
+
+    .collapse.open {
+        display: block;
+    }

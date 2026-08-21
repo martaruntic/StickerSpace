@@ -1,0 +1,213 @@
+    /*
+    ========================================
+        Author:     Dušica Tasić
+        Index:      2023/0429
+        Created:    14.04.2026.
+    ========================================
+    */
+    
+    body {
+        margin: 0;
+        font-family: 'Press Start 2P', cursive;
+        background-color: #000010;
+    }
+
+    #redirect {
+        display: block;
+        color: white;
+        width: 60%;
+        margin: 2% auto;
+        text-align: left; 
+    }
+
+    h2 {
+        display: block;
+        color: lime;
+        width: 60%;
+        margin: 2% auto;
+        text-align: center;
+        font-family: 'Press Start 2P', cursive; 
+    }
+
+    hr {
+        display: block;
+        width: 60%;
+        border-color: lime;
+    }
+
+    .trade-container {
+        display: grid;
+        width: 60%;
+        margin: 1.2% auto;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 5% 2%;
+        justify-content: center;
+    }
+
+    .trade-card {
+        border: 1px solid lime;
+        padding: 10px;
+        text-align: center;
+    }
+
+    .trade-header {
+        margin-bottom: 10px;
+        color: white;
+        font-size: 15px;
+        padding: 10px 0;
+    }
+
+    .trade-side {
+        width: 50%;              
+        display: flex;
+        flex-direction: column;  
+        align-items: center;     
+    }
+
+    .images {
+        display: flex;
+        margin-bottom: 10px;
+    }
+
+    .img-wrapper {
+        width: 120px;
+        height: 120px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .label {
+        font-size: 15px;
+        color: white;
+        margin: 10px 5px;
+        white-space: nowrap;
+    }
+
+    .images img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        cursor: pointer;
+        transition: transform 0.2s;
+        margin-bottom: 10px;
+
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .images img:hover {
+        transform: scale(1.1);
+    }
+
+    #image-preview {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        background: rgba(0,0,0,0.9);
+        display: none;
+
+        justify-content: center;
+        align-items: center;
+    }
+
+    #image-preview img {
+        max-width: 70%;
+        max-height: 70%;
+
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    button {
+        background: black;
+        color: lime;
+        border: 1px solid lime;
+        cursor: pointer;
+    }
+
+    .accept {
+        white-space: nowrap;
+    }
+
+    .reject {
+        white-space: nowrap;
+        color: red;
+
+        border: 1px solid red;
+    }
+
+    .reject:hover {
+        background-color: red;
+        color: black;
+
+        box-shadow:
+            0 0 5px red,
+            0 0 10px red,
+            0 0 20px red,
+            0 0 40px red;
+    }
+
+    .alert-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .alert {
+        padding: 12px 18px;
+        border-radius: 4px;
+        font-family: "Press Start 2P", sans-serif;
+        font-size: 0.7rem;
+        line-height: 1.4;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        animation: slideIn 0.3s ease-out, fadeOut 0.5s ease-in 3s forwards;
+        max-width: 300px;
+    }
+
+    .alert.success {
+        background-color: #1e4620;
+        color: #a6f2ab;
+        border: 1px solid #2e7d32;
+    }
+
+    .alert.error {
+        background-color: #4a1f1f;
+        color: #f2a6a6;
+        border: 1px solid #c62828;
+    }
+
+    @keyframes slideIn {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+        }
+        to {
+            opacity: 0;
+            display: none;
+        }
+    }

@@ -1,0 +1,80 @@
+    /*
+    ========================================
+        Author:     Dušica Tasić
+        Index:      2023/0429
+        Created:    14.04.2026.
+    ========================================
+    */
+    
+    body {
+        margin: 0;
+        font-family: 'Press Start 2P', cursive;
+        background-color: #000010;
+    }
+
+    .main {
+        display: flex;
+        flex-direction: column;
+        width: 60%;
+        margin: 0 auto;
+        align-items: center;
+    }
+
+    .chosen {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center; 
+    }
+
+    h3 {
+        width: 100%;
+        text-align: left;
+        color: lime;
+        margin: 2% auto 2%;
+    }
+
+    #sticker-img {
+        width: 100%;
+        height: auto;
+    }
+
+    .chosen img {
+        width: 100%;
+    }
+
+    .chosen .sticker-cart {
+        width: 15.4%;
+    }
+
+    button {
+        background: black;
+        color: lime;
+        border: 1px solid lime;
+        cursor: pointer;
+        margin: auto auto 0.5rem;
+    }
+
+    .cancel {
+        background: black;
+        margin: 1.5rem auto auto;
+        white-space: nowrap;
+        color: red;
+
+        border: 1px solid red;
+    }
+
+    .cancel:hover {
+        background-color: red;
+        color: black;
+
+        box-shadow:
+            0 0 5px red,
+            0 0 10px red,
+            0 0 20px red,
+            0 0 40px red;
+    }
+
+    .sticker-cart form {
+        display: contents;
+    }
