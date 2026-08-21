@@ -1,0 +1,106 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+
+    Changes:    Mihajlo Sićović
+    Index:      2023/0029
+    Date:       23.06.2026.
+    Description: Adapting the page to be populated
+                with data passed from the Django view.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Users</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/admin-users.css' %}" rel="stylesheet">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="logo">
+    <img src="{% static 'images/logo.png' %}" alt="Logo">
+</div>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <a href="{% url 'admin_users' %}" class="active">Users</a>
+    <a href="{% url 'admin_collections' %}">Collections</a>
+</div>
+
+<div class="main">
+
+    <h2>User Management</h2>
+    <hr>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for user in active_users %}
+            <tr>
+                <td>{{ user.username }}</td>
+                <td>
+                    <form method="POST" action="{% url 'block_user' user.id %}"
+                          onsubmit="return confirm('Are you sure you want to block {{ user.username }}?')">
+                        {% csrf_token %}
+                        <button type="submit">Block</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+
+            {% for blocked in blocked_users %}
+            <tr>
+                <td>{{ blocked.username }}</td>
+                <td>
+                    <button class="blocked" disabled>Blocked</button>
+                </td>
+            </tr>
+            {% endfor %}
+
+            {% if not active_users and not blocked_users %}
+            <tr>
+                <td colspan="2">No users found.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+</div>
+
+<div id="image-preview">
+    <img id="preview-img">
+</div>
+
+<footer>
+    <a>{{ request.user.username }}</a>
+    <a href="{% url 'logout' %}">Logout &#x2B90;</a>
+</footer>
+
+<script src="{% static 'js/stars.js' %}"></script>
+<script src="{% static 'js/imagePreview.js' %}"></script>
+
+</body>
+</html>

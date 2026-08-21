@@ -1,0 +1,75 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Profiles</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/dashboard.css' %}" rel="stylesheet">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/searchProfiles.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+    {% if messages %}
+    <div class="alert-container">
+        {% for message in messages %}
+            <div class="alert {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="stars" id="stars"></div>
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" alt="Logo">
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="nav">
+        <a href="{% url 'stickers' %}">Stickers</a>
+        <a href="{% url 'dashboard' %}">Game</a>
+        <a href="{% url 'trading' %}">Trades</a>
+        <a href="{% url 'search_profiles' %}" class="active">Profiles</a>
+        <a href="{% url 'leaderboard' %}">Leaderboard</a>
+    </div>
+
+    <div class="searchPage">
+
+        <!-- SEARCH BAR -->
+        <div class="searchBar">
+            <input type="text" placeholder="Enter username...">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="results" id="results"></div>
+
+        <div class="empty" id="empty">No users found</div>
+
+    </div>
+
+    <footer>
+        <a>{{ request.user.username }}</a>
+        <a href="{% url 'logout' %}">Logout &#x2B90;</a>
+    </footer>
+
+    <script src="{% static 'js/stars.js' %}"></script>
+    <script src="{% static 'js/searchProfiles.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Game</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/dashboard.css' %}" rel="stylesheet">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="logo">
+    <img src="{% static 'images/logo.png' %}" alt="Logo">
+</div>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <a href="{% url 'guest_stickers' %}">Stickers</a>
+    <a href="{% url 'guest_dashboard' %}" class="active">Game</a>
+    <a href="{% url 'guest_leaderboard' %}">Leaderboard</a>
+</div>
+
+
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="gamePanel">
+        <!-- CANVAS -->
+        <canvas id="title-canvas" width="1280px" height="720px"></canvas>
+
+    </div>
+
+    <!-- how to play -->
+    <div class="howTo">
+        <h3>How to play</h3>
+        <p>
+            Move up, left, right or down by using the arrows on the keyboard, and use space to shoot.
+        </p>
+    </div>
+
+</div>
+
+<script src="{% static 'js/stars.js' %}"></script>
+<script src="{% static 'js/game.js' %}"></script>
+
+<footer>
+    <a>guest</a>
+    <a href="{% url 'index' %}">Exit &#x2B90;</a>
+</footer>
+
+</body>
+</html>

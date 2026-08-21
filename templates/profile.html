@@ -1,0 +1,98 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Profiles</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/profile.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/sticker-grid.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="logo">
+    <img src="{% static 'images/logo.png' %}" alt="Logo">
+</div>
+
+<!-- NAV -->
+<div class="nav">
+    <a href="{% url 'stickers' %}">Stickers</a>
+    <a href="{% url 'dashboard' %}">Game</a>
+    <a href="{% url 'trading' %}">Trades</a>
+    <a href="{% url 'search_profiles' %}" class="active">Profiles</a>
+    <a href="{% url 'leaderboard' %}">Leaderboard</a>
+</div>
+
+<div class="main">
+
+    <h2>{{ profile_user.username }}'s Profile & Sticker collection</h2>
+    <hr>
+
+    <div class="sticker-box">
+        <h2>Stickers</h2>
+        <hr>
+
+        {% for group in grouped_stickers %}
+        <h3 style="color: {{ group.color }};">{{ group.rarity|capfirst }}</h3>
+        <hr style="border-color: {{ group.color }};">
+        <div class="sticker-container">
+            {% for item in group.items %}
+            <div class="sticker-cart {{ group.rarity }}">
+                <div class="img-wrapper">
+                    <img src="{% static item.image_url %}"
+                         class="{% if item.owned %}clickable{% else %}missing-sticker{% endif %}">
+                </div>
+                <div class="count">x{{ item.quantity }}</div>
+                <div class="info">
+                    <div>Name: {{ item.name }}</div>
+                    <div>Collection: {{ item.collection }}</div>
+                </div>
+                {% if item.owned %}
+                <form method="get" action="{% url 'select_my_sticker' profile_user.id item.idsticker %}">
+                    <button type="submit" class="trade-btn">Trade</button>
+                </form>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p style="color: white;">No sticker here.</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<div id="image-preview">
+    <img id="preview-img">
+</div>
+
+<footer>
+    <a>{{ request.user.username }}</a>
+    <a href="{% url 'logout' %}">Logout &#x2B90;</a>
+</footer>
+
+<script src="{% static 'js/stars.js' %}"></script>
+<script src="{% static 'js/imagePreview.js' %}"></script>
+
+</body>
+</html>

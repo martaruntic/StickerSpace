@@ -1,0 +1,170 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+
+    Changes:    Mihajlo Sićović
+    Index:      2023/0029
+    Date:       03.07.2026.
+    Description: Adapting the page to be populated
+                with data passed from the Django view.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Stickers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/stickers.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/sticker-grid.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="logo">
+        <img src="{% static 'images/logo.png' %}" alt="Logo">
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="nav">
+        <a href="{% url 'stickers' %}" class="active">Stickers</a>
+        <a href="{% url 'dashboard' %}">Game</a>
+        <a href="{% url 'trading' %}">Trades</a>
+        <a href="{% url 'search_profiles' %}">Profiles</a>
+        <a href="{% url 'leaderboard' %}">Leaderboard</a>
+    </div>
+
+    <div class="main">
+    <div class="sticker-box">
+        <h2>My sticker collection</h2>
+        <hr>
+    
+        {% for group in grouped_stickers %}
+        <h3 style="color: {{ group.color }};">{{ group.rarity|capfirst }}</h3>
+        <hr style="border-color: {{ group.color }};">
+        <div class="sticker-container" data-rarity="{{ group.rarity }}">
+            {% for item in group.items %}
+            <div class="sticker-cart {{ group.rarity }}" data-sticker-id="{{ item.idsticker }}">
+                <div class="img-wrapper">
+                    <img src="{% static item.image_url %}"
+                         class="{% if item.owned %}clickable{% else %}missing-sticker{% endif %}">
+                </div>
+    
+                <div class="count">x{{ item.quantity }}</div>
+    
+                <div class="info">
+                    <div>Name: {{ item.name }}</div>
+                    <div>Collection: {{ item.collection }}</div>
+                </div>
+    
+                {% if item.owned %}
+                <button class="export-btn">Export</button>
+                {% endif %}
+            </div>
+            {% empty %}
+            <p style="color: white;">No stickers in this rarity yet.</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+    </div>
+
+    <div id="image-preview">
+        <img id="preview-img">
+    </div>
+
+    <footer>
+        <a>{{ request.user.username }}</a>
+        <a href="{% url 'logout' %}">Logout &#x2B90;</a>
+    </footer>
+
+    <script src="{% static 'js/stars.js' %}"></script>
+    <script src="{% static 'js/imagePreview.js' %}"></script>
+
+    <script>
+        const STICKERS_DATA_URL = "{% url 'stickers_data' %}";
+    
+        function attachExportHandler(btn) {
+            btn.addEventListener('click', async function () {
+                const card = this.closest('.sticker-cart');
+                const img = card.querySelector('img');
+                const src = img.getAttribute('src');
+                const fileName = src.split('/').pop();
+    
+                try {
+                    const response = await fetch(src);
+                    const blob = await response.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+    
+                    const link = document.createElement('a');
+                    link.href = blobUrl;
+                    link.download = fileName;
+    
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+    
+                    URL.revokeObjectURL(blobUrl);
+                } catch (err) {
+                    console.error('Failed to export sticker image:', err);
+                }
+            });
+        }
+    
+        document.querySelectorAll('.export-btn').forEach(attachExportHandler);
+    
+        async function refreshStickers() {
+            try {
+                const response = await fetch(STICKERS_DATA_URL, { headers: { 'X-Requested-With': 'XMLHttpRequest' } });
+                if (!response.ok) return;
+    
+                const data = await response.json();
+    
+                data.grouped_stickers.forEach(group => {
+                    group.items.forEach(item => {
+                        const card = document.querySelector(`.sticker-cart[data-sticker-id="${item.idsticker}"]`);
+                        if (!card) return;
+    
+                        const countEl = card.querySelector('.count');
+                        const imgEl = card.querySelector('img');
+                        const existingBtn = card.querySelector('.export-btn');
+    
+                        countEl.textContent = `x${item.quantity}`;
+                        imgEl.classList.toggle('clickable', item.owned);
+                        imgEl.classList.toggle('missing-sticker', !item.owned);
+    
+                        if (item.owned && !existingBtn) {
+                            const btn = document.createElement('button');
+                            btn.className = 'export-btn';
+                            btn.textContent = 'Export';
+                            attachExportHandler(btn);
+                            card.appendChild(btn);
+                        } else if (!item.owned && existingBtn) {
+                            existingBtn.remove();
+                        }
+                    });
+                });
+            } catch (err) {
+                console.error('Failed to refresh stickers:', err);
+            }
+        }
+    
+        setInterval(refreshStickers, 5000);
+    </script>
+
+</body>
+</html>

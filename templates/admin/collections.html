@@ -1,0 +1,165 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+
+    Changes:    Mihajlo Sićović
+    Index:      2023/0029
+    Date:       27.06.2026.
+    Description: Adapting the page to be populated
+                with data passed from the Django view.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Collections</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/sticker-grid.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/admin-collections.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="logo">
+    <img src="{% static 'images/logo.png' %}" alt="Logo">
+</div>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <a href="{% url 'admin_users' %}">Users</a>
+    <a href="{% url 'admin_collections' %}" class="active">Collections</a>
+</div>
+
+<div class="main">
+
+    <button onclick="newSticker()" class="new-sticker">New sticker</button>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for item in collections %}
+        {% with collection=item.collection stickers=item.stickers %}
+        <div class="sticker-box">
+
+            <div class="collection-heading">
+                <h2>{{ collection.name }}&nbsp;</h2>
+                <button type="button" onclick="toggleCollapse(this, 'collapse-{{ collection.idcollection }}')">></button>
+                <div class="active-box">
+                    <p>Active:</p>
+                    <input
+                        type="checkbox"
+                        name="active_collections"
+                        value="{{ collection.idcollection }}"
+                        {% if collection.active %}checked{% endif %}
+                    >
+                </div>
+            </div>
+            <hr>
+
+            <div class="collapse" id="collapse-{{ collection.idcollection }}">
+
+                {% if stickers.common %}
+                <h3 style="color: white;">Common</h3>
+                <hr style="border-color: white;">
+                <div class="sticker-container">
+                    {% for sticker in stickers.common %}
+                    <div class="sticker-cart common">
+                        <div class="img-wrapper">
+                            <img src="{% static '' %}stickers/{{ collection.name }}/{{ sticker.src }}" 
+                                 class="clickable" alt="{{ sticker.name }}">
+                        </div>
+                        <div class="info">
+                            <div>Name: {{ sticker.name }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if stickers.rare %}
+                <h3 style="color: royalblue;">Rare</h3>
+                <hr style="border-color: royalblue;">
+                <div class="sticker-container">
+                    {% for sticker in stickers.rare %}
+                    <div class="sticker-cart rare">
+                        <div class="img-wrapper">
+                            <img src="{% static '' %}stickers/{{ collection.name }}/{{ sticker.src }}" 
+                                 class="clickable" alt="{{ sticker.name }}">
+                        </div>
+                        <div class="info">
+                            <div>Name: {{ sticker.name }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if stickers.epic %}
+                <h3 style="color: rebeccapurple;">Epic</h3>
+                <hr style="border-color: rebeccapurple;">
+                <div class="sticker-container">
+                    {% for sticker in stickers.epic %}
+                    <div class="sticker-cart epic">
+                        <div class="img-wrapper">
+                            <img src="{% static '' %}stickers/{{ collection.name }}/{{ sticker.src }}" 
+                                 class="clickable" alt="{{ sticker.name }}">
+                        </div>
+                        <div class="info">
+                            <div>Name: {{ sticker.name }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+        {% endwith %}
+        {% endfor %}
+
+        <button type="submit">Save changes</button>
+
+    </form>
+
+    <div id="image-preview">
+        <img id="preview-img">
+    </div>
+
+    <footer>
+        <a>{{ request.user.username }}</a>
+        <a href="{% url 'logout' %}">Logout &#x2B90;</a>
+    </footer>
+
+    <script src="{% static 'js/stars.js' %}"></script>
+    <script src="{% static 'js/imagePreview.js' %}"></script>
+</div>
+
+<script>
+    function newSticker() {
+        window.location.href = "{% url 'admin_new_sticker' %}";
+    }
+
+    function toggleCollapse(btn, id) {
+        const content = document.getElementById(id);
+        content.classList.toggle("open");
+        btn.textContent = content.classList.contains("open") ? "v" : ">";
+    }
+</script>
+
+</body>
+</html>

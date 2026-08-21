@@ -1,0 +1,69 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+-->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>StickerSpace</title>
+
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/index.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <div class="nav">
+        <a href="{% url 'index' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    </div>
+
+    <div class="logo">
+            <img src="{% static 'images/logo.png' %}" alt="Logo">
+    </div>
+
+    <div class="container">
+
+        <div class="title">
+			<span class="sticker-title">Sticker</span><span class="space">Space</span>
+		</div>
+
+        <form method="POST" action="{% url 'index' %}">
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Username">
+            <input type="password" name="password" placeholder="Password">
+
+            <button id="loginBtn" type="submit">Login</button>
+        </form>
+
+        <div class="guest">
+            <a href="{% url 'guest_dashboard' %}" class="guest">Continue without an account</a>
+        </div>
+
+        {% if error %}
+            <div class="error" id="error" style="display: block;">{{ error }}</div>
+        {% else %}
+            <div class="error" id="error">Bad username or password</div>
+        {% endif %}
+    </div>
+
+
+    <script src="{% static 'js/stars.js' %}"></script>
+
+</body>
+</html>

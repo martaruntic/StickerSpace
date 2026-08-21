@@ -1,0 +1,127 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+
+    Changes:    Mihajlo Sićović
+    Index:      2023/0029
+    Date:       28.06.2026.
+    Description: Adapting the page to be populated
+                with data passed from the Django view.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - New Sticker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/admin-new-sticker.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="logo">
+    <img src="{% static 'images/logo.png' %}" alt="Logo">
+</div>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <a href="{% url 'admin_users' %}">Users</a>
+    <a href="{% url 'admin_collections' %}" class="active">Collections</a>
+</div>
+
+<div class="main">
+
+    <h2>Add New Sticker</h2>
+    <hr>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- NAME -->
+        <div class="form-row">
+            <label for="stickerName">Name:</label>
+            <input type="text" id="stickerName" name="name" placeholder="Enter sticker name" required>
+        </div>
+
+        <!-- RARITY -->
+        <div class="form-row">
+            <label for="raritySelect">Rarity:</label>
+            <select id="raritySelect" name="rarity" required>
+                <option value="common" class="common">Common</option>
+                <option value="rare" class="rare">Rare</option>
+                <option value="epic" class="epic">Epic</option>
+            </select>
+        </div>
+
+        <!-- COLLECTION -->
+        <div class="form-row">
+            <label for="collectionInput">Collection:</label>
+            <input list="collections" id="collectionInput" name="collection"
+                   placeholder="Choose or type new…" autocomplete="off" required>
+            <datalist id="collections">
+                {% for col in collections %}
+                <option value="{{ col.name }}">
+                {% endfor %}
+            </datalist>
+        </div>
+
+        <!-- LOAD IMAGE -->
+        <div class="form-row column">
+            <button id="loadBtn" type="button">Load Sticker</button>
+            <input type="file" id="fileInput" name="image" 
+                   accept=".jpg,.jpeg,.png,.gif,.webp" hidden required>
+
+            <!-- PREVIEW -->
+            <div class="preview">
+                <img id="preview-sticker" src="" alt="&nbsp;Preview">
+            </div>
+        </div>
+
+
+        {% if error %}
+            <div id="error">{{ error }}</div>
+        {% endif %}
+    
+        <!-- SAVE -->
+        <button class="save-btn" type="submit">Save</button>
+
+    </form>
+
+</div>
+
+<footer>
+    <a>{{ request.user.username }}</a>
+    <a href="{% url 'logout' %}">Logout &#x2B90;</a>
+</footer>
+
+<script src="{% static 'js/loadSticker.js' %}"></script>
+<script src="{% static 'js/stars.js' %}"></script>
+
+<script>
+    const raritySelect = document.getElementById("raritySelect");
+
+    raritySelect.addEventListener("change", function () {
+        this.className = this.value;
+    });
+
+    // Set initial color on page load
+    raritySelect.dispatchEvent(new Event("change"));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!--
+    Author:     Dušica Tasić
+    Index:      2023/0429
+    Created:    14.04.2026.
+
+    Changes:    Sofija Jovanović
+    Index:      2023/0018
+    Date:       14.06.2026.
+    Description: Adapting the page for Django templates,
+                adding URL routing and authentication.
+-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StickerSpace - Leaderboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="{% static 'styles/leaderboard.css' %}" rel="stylesheet" type="text/css">
+<link href="{% static 'styles/scene.css' %}" rel="stylesheet" type="text/css">
+<link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+</head>
+
+<body>
+<div class="stars" id="stars"></div>
+
+<div class="logo">
+    <img src="{% static 'images/logo.png' %}" alt="Logo">
+</div>
+
+<div class="nav">
+    <a href="{% url 'stickers' %}">Stickers</a>
+    <a href="{% url 'dashboard' %}">Game</a>
+    <a href="{% url 'trading' %}">Trades</a>
+    <a href="{% url 'search_profiles' %}">Profiles</a>
+    <a href="{% url 'leaderboard' %}" class="active">Leaderboard</a>
+</div>
+
+<h1>Leaderboard</h1>
+
+<div class="top-bar">
+    <div class="left"></div>
+
+    <!-- Difficulty -->
+    <select onchange="window.location.href='?period={{ period }}&difficulty=' + this.value">
+        <option value="easy" {% if difficulty == "easy" %}selected{% endif %}>Easy</option>
+        <option value="normal" {% if difficulty == "normal" %}selected{% endif %}>Normal</option>
+        <option value="hard" {% if difficulty == "hard" %}selected{% endif %}>Hard</option>
+    </select>
+
+    <div class="middle"></div>
+
+    <!-- Time filter -->
+    <select onchange="window.location.href='?period=' + this.value + '&difficulty={{ difficulty }}'">
+        <option value="today" {% if period == "today" %}selected{% endif %}>Today</option>
+        <option value="week" {% if period == "week" %}selected{% endif %}>Week</option>
+        <option value="all" {% if period == "all" %}selected{% endif %}>All time</option>
+    </select>
+
+    <div class="right"></div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Username</th>
+            <th>Date</th>
+            <th>Score</th>
+        </tr>
+    </thead>
+        <tbody>
+            {% for entry in leaderboard %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ entry.iduser.username }}</td>
+                    <td>{{ entry.finished_at|date:"Y-m-d" }}</td>
+                    <td>{{ entry.score }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">No leaderboard data.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+</table>
+
+<script src="{% static 'js/stars.js' %}"></script>
+
+    <footer>
+        <a>{{ request.user.username }}</a>
+        <a href="{% url 'logout' %}">Logout &#x2B90;</a>
+    </footer>
+
+</body>
+</html>
